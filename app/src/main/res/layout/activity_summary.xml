@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/summaryRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_black"
+    android:fillViewport="true" android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+            <Button android:id="@+id/btnSummaryHome" android:layout_width="44dp" android:layout_height="44dp" android:backgroundTint="#151517" android:text="‹" android:textColor="@color/rr_text" android:textSize="24sp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="8dp">
+                <TextView android:id="@+id/sumActivityTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bersepeda Sore" android:textColor="@color/rr_text" android:textSize="20sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/sumDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="12 Mei 2024 • 17:24" android:textColor="@color/rr_muted" android:textSize="10sp"/>
+            </LinearLayout>
+            <TextView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/circle_dark" android:gravity="center" android:text="↗" android:textColor="@color/rr_text" android:textSize="18sp"/>
+            <TextView android:layout_width="42dp" android:layout_height="42dp" android:layout_marginStart="6dp" android:background="@drawable/circle_dark" android:gravity="center" android:text="⋮" android:textColor="@color/rr_text" android:textSize="22sp"/>
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/summaryPreviewCard"
+            android:layout_width="match_parent"
+            android:layout_height="330dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/card_black_rounded">
+            <com.ridereel.cycling.SafeMapPreviewView android:id="@+id/summaryMap" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <TextView android:id="@+id/summaryMapEmpty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="Rute belum tersedia" android:textColor="@color/rr_muted" android:visibility="gone"/>
+            <TextView android:id="@+id/btnSummaryReplay" android:layout_width="66dp" android:layout_height="66dp" android:layout_gravity="center" android:background="@drawable/circle_orange" android:clickable="true" android:focusable="true" android:gravity="center" android:text="▶" android:textColor="#FFFFFF" android:textSize="28sp"/>
+        </FrameLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginTop="10dp" android:layout_marginEnd="12dp" android:background="@drawable/card_black_rounded" android:orientation="horizontal" android:padding="12dp">
+            <TextView android:id="@+id/sumDistance" style="@style/StatValue" android:layout_weight="1" android:text="JARAK\n0 km"/>
+            <TextView android:id="@+id/sumTime" style="@style/StatValue" android:layout_weight="1" android:text="WAKTU\n00:00"/>
+            <TextView android:id="@+id/sumElevation" style="@style/StatValue" android:layout_weight="1" android:text="ELEVASI\n0 m"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginTop="8dp" android:layout_marginEnd="12dp" android:orientation="horizontal">
+            <TextView android:id="@+id/sumAvg" android:layout_width="0dp" android:layout_height="68dp" android:layout_weight="1" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="RATA2\n0" android:textAlignment="center" android:textColor="@color/rr_text" android:textSize="12sp" android:textStyle="bold"/>
+            <Space android:layout_width="6dp" android:layout_height="1dp"/>
+            <TextView android:id="@+id/sumMax" android:layout_width="0dp" android:layout_height="68dp" android:layout_weight="1" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="MAKS\n0" android:textAlignment="center" android:textColor="@color/rr_text" android:textSize="12sp" android:textStyle="bold"/>
+            <Space android:layout_width="6dp" android:layout_height="1dp"/>
+            <TextView android:id="@+id/sumPoints" android:layout_width="0dp" android:layout_height="68dp" android:layout_weight="1" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="SAMPEL\n0" android:textAlignment="center" android:textColor="@color/rr_text" android:textSize="12sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginStart="12dp" android:layout_marginTop="10dp" android:layout_marginEnd="12dp" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Ringkasan" android:textColor="@color/rr_accent" android:textStyle="bold"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Grafik" android:textColor="@color/rr_muted"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Split" android:textColor="@color/rr_muted"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Foto" android:textColor="@color/rr_muted"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/sumInsight" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:background="@drawable/card_black_rounded" android:padding="14dp" android:text="Insight aktivitas" android:textColor="@color/rr_muted" android:textSize="11sp"/>
+
+        <LinearLayout android:id="@+id/elevationCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginTop="10dp" android:layout_marginEnd="12dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="14dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Profil Elevasi" android:textColor="@color/rr_text" android:textStyle="bold"/>
+                <TextView android:id="@+id/txtElevationRange" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/rr_muted" android:textSize="10sp"/>
+            </LinearLayout>
+            <com.ridereel.cycling.ElevationProfileView android:id="@+id/elevationProfile" android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/hrCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginTop="10dp" android:layout_marginEnd="12dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Detak Jantung &amp; Cadence" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <TextView android:id="@+id/sumHrStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="HR" android:textColor="@color/rr_muted" android:textSize="11sp"/>
+            <com.ridereel.cycling.HeartRateChartView android:id="@+id/hrChart" android:layout_width="match_parent" android:layout_height="120dp" android:layout_marginTop="10dp"/>
+            <TextView android:id="@+id/sumHrZones" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Z1 Z2 Z3 Z4 Z5" android:textColor="@color/rr_muted" android:textSize="9sp"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnSummaryExport" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginStart="12dp" android:layout_marginTop="14dp" android:layout_marginEnd="12dp" android:backgroundTint="@color/rr_accent" android:text="Export / Bagikan" android:textColor="@color/rr_black" android:textStyle="bold"/>
+    </LinearLayout>
+</ScrollView>

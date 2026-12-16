@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_black"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:gravity="center"
+            android:text="‹"
+            android:textColor="@color/rr_text"
+            android:textSize="30sp"/>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Stiker PNG"
+                android:textColor="@color/rr_text"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+            <TextView
+                android:id="@+id/txtTemplateInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3 Vertical • 3 Horizontal • Preview = hasil export"
+                android:textColor="@color/rr_muted"
+                android:textSize="9sp"/>
+        </LinearLayout>
+        <Button
+            android:id="@+id/btnShare"
+            android:layout_width="86dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#252529"
+            android:text="Bagikan"
+            android:textColor="@color/rr_text"
+            android:textStyle="bold"/>
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="86dp"
+            android:layout_height="42dp"
+            android:backgroundTint="@color/rr_accent"
+            android:text="Simpan"
+            android:textColor="@color/rr_black"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <com.ridereel.cycling.ShareCardEditorView
+        android:id="@+id/editorView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:background="@drawable/card_black_rounded"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+        <TextView android:id="@+id/modeTransparent" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:background="@drawable/card_outline_orange" android:gravity="center" android:text="TRANSPARAN" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/modePhoto" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginStart="6dp" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="DI ATAS FOTO" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/modeMap" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginStart="6dp" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="PETA" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:gravity="center_vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="12dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="6 LAYOUT OVERLAY"
+            android:textColor="@color/rr_text"
+            android:textSize="11sp"
+            android:textStyle="bold"/>
+        <TextView
+            android:id="@+id/btnResetLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="RESET"
+            android:textColor="@color/rr_accent"
+            android:textSize="10sp"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:scrollbars="none">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+            <TextView android:id="@+id/tplVMinimal" android:layout_width="94dp" android:layout_height="42dp" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="V MINIMAL" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tplVClassic" android:layout_width="94dp" android:layout_height="42dp" android:layout_marginStart="6dp" android:background="@drawable/card_outline_orange" android:gravity="center" android:text="V CLASSIC" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tplVCustom" android:layout_width="94dp" android:layout_height="42dp" android:layout_marginStart="6dp" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="V CUSTOM" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tplHMinimal" android:layout_width="94dp" android:layout_height="42dp" android:layout_marginStart="12dp" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="H MINIMAL" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tplHClassic" android:layout_width="94dp" android:layout_height="42dp" android:layout_marginStart="6dp" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="H CLASSIC" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tplHCustom" android:layout_width="94dp" android:layout_height="42dp" android:layout_marginStart="6dp" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="H CUSTOM" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+        <Button android:id="@+id/btnPhoto" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:backgroundTint="#252529" android:text="FOTO" android:textColor="@color/rr_text" android:textSize="9sp"/>
+        <Button android:id="@+id/btnRoute" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:layout_marginStart="4dp" android:backgroundTint="#252529" android:text="RUTE" android:textColor="@color/rr_text" android:textSize="9sp"/>
+        <Button android:id="@+id/btnStats" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:layout_marginStart="4dp" android:backgroundTint="#252529" android:text="STAT" android:textColor="@color/rr_text" android:textSize="9sp"/>
+        <Button android:id="@+id/btnTitle" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:layout_marginStart="4dp" android:backgroundTint="#252529" android:text="JUDUL" android:textColor="@color/rr_text" android:textSize="9sp"/>
+        <Button android:id="@+id/btnLogo" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:layout_marginStart="4dp" android:backgroundTint="#252529" android:text="LOGO" android:textColor="@color/rr_text" android:textSize="9sp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+        <TextView android:id="@+id/txtScaleLabel" android:layout_width="88dp" android:layout_height="wrap_content" android:text="Ukuran Foto" android:textColor="@color/rr_muted" android:textSize="10sp"/>
+        <SeekBar android:id="@+id/elementScale" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:max="110" android:progress="55" android:progressTint="@color/rr_accent" android:thumbTint="@color/rr_accent"/>
+        <TextView android:id="@+id/txtScaleValue" android:layout_width="48dp" android:layout_height="wrap_content" android:gravity="end" android:text="100%" android:textColor="@color/rr_text" android:textSize="10sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:scrollbars="none">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+            <Switch android:id="@+id/togglePhoto" android:layout_width="94dp" android:layout_height="match_parent" android:checked="true" android:text="Foto" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+            <Switch android:id="@+id/toggleLogo" android:layout_width="94dp" android:layout_height="match_parent" android:checked="true" android:text="Logo" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+            <Switch android:id="@+id/toggleRoute" android:layout_width="94dp" android:layout_height="match_parent" android:checked="true" android:text="Rute" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+            <Switch android:id="@+id/toggleTitle" android:layout_width="94dp" android:layout_height="match_parent" android:checked="true" android:text="Judul" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+            <Switch android:id="@+id/toggleStats" android:layout_width="94dp" android:layout_height="match_parent" android:checked="true" android:text="Stat" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>

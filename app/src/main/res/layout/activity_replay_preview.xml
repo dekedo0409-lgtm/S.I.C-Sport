@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/previewRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <com.ridereel.cycling.ReplayPreviewView
+        android:id="@+id/fullReplayPreview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <org.maplibre.android.maps.MapView
+        android:id="@+id/buildingReplayMap"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- A1: indikator loading selama style peta 3D dimuat; hanya dipakai di
+         mode FLYOVER_3D, dikontrol dari ReplayPreviewActivity -->
+    <LinearLayout
+        android:id="@+id/buildingMapLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:indeterminate="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Memuat peta 3D…"
+            android:textColor="@android:color/white"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <!-- Top branding: free floating like the approved Strava-style mockup -->
+    <ImageView
+        android:id="@+id/previewLogo"
+        android:layout_width="190dp"
+        android:layout_height="68dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="16dp"
+        android:contentDescription="S.I.C"
+        android:scaleType="fitCenter"
+        android:src="@drawable/sic_sport_logo" />
+
+    <ImageButton
+        android:id="@+id/btnPreviewBack"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/replay_round_btn"
+        android:contentDescription="Kembali"
+        android:padding="14dp"
+        android:src="@android:drawable/ic_media_previous"
+        android:tint="@android:color/white" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="14dp"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnPreviewShare"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/replay_round_btn"
+            android:contentDescription="Bagikan"
+            android:padding="13dp"
+            android:src="@android:drawable/ic_menu_share"
+            android:tint="@android:color/white" />
+
+        <Space android:layout_width="8dp" android:layout_height="1dp" />
+
+        <ImageButton
+            android:id="@+id/btnPreviewMore"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/replay_round_btn"
+            android:contentDescription="Menu replay"
+            android:padding="13dp"
+            android:src="@android:drawable/ic_menu_more"
+            android:tint="@android:color/white" />
+    </LinearLayout>
+
+    <!-- Compact ride card -->
+    <LinearLayout
+        android:id="@+id/replayInfoCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="96dp"
+        android:layout_marginEnd="22dp"
+        android:background="@drawable/replay_glass_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/replay_speed_selected"
+            android:gravity="center"
+            android:text="🚲"
+            android:textSize="25sp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/previewRideTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bersepeda Sore"
+                android:textColor="@android:color/white"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/previewTelemetry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="0 km/j  •  0,0 km  •  0 m"
+                android:textColor="#F2FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/mapAttribution"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="170dp"
+        android:background="#72000000"
+        android:paddingStart="7dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="7dp"
+        android:paddingBottom="3dp"
+        android:text="© OpenStreetMap contributors"
+        android:textColor="#D9FFFFFF"
+        android:textSize="9sp" />
+
+    <!-- Bottom replay controller, matching the approved reference -->
+    <LinearLayout
+        android:id="@+id/replayControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/replay_control_panel"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnPreviewPlayPause"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/replay_round_btn"
+                android:contentDescription="Play pause"
+                android:padding="13dp"
+                android:src="@android:drawable/ic_media_pause"
+                android:tint="@android:color/white" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <SeekBar
+                    android:id="@+id/previewSeek"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="1000"
+                    android:progressTint="@color/rr_accent"
+                    android:thumbTint="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/previewTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00:00:00 / 00:00:00"
+                    android:textColor="#DDFFFFFF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnPreviewRecenter"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/replay_round_btn"
+                android:contentDescription="Ikuti posisi"
+                android:padding="13dp"
+                android:src="@android:drawable/ic_menu_mylocation"
+                android:tint="@android:color/white" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="7dp"
+            android:layout_marginBottom="8dp"
+            android:background="#33FFFFFF" />
+
+        <LinearLayout
+            android:id="@+id/previewSpeedRow"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/previewSpeed1x" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/replay_speed_selected" android:gravity="center" android:text="1x" android:textColor="@android:color/white" android:textStyle="bold"/>
+            <Space android:layout_width="8dp" android:layout_height="1dp"/>
+            <TextView android:id="@+id/previewSpeed2x" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/replay_speed_idle" android:gravity="center" android:text="2x" android:textColor="@android:color/white" android:textStyle="bold"/>
+            <Space android:layout_width="8dp" android:layout_height="1dp"/>
+            <TextView android:id="@+id/previewSpeed5x" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/replay_speed_idle" android:gravity="center" android:text="5x" android:textColor="@android:color/white" android:textStyle="bold"/>
+            <Space android:layout_width="8dp" android:layout_height="1dp"/>
+            <TextView android:id="@+id/previewSpeed10x" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/replay_speed_idle" android:gravity="center" android:text="10x" android:textColor="@android:color/white" android:textStyle="bold"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

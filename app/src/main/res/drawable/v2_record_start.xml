@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI v2: tombol mulai rekam oranye titik putih (pengganti merah) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="oval"><solid android:color="#FC4C02"/></shape></item>
+    <item android:left="34dp" android:top="34dp" android:right="34dp" android:bottom="34dp">
+        <shape android:shape="oval"><solid android:color="#FFFFFF"/></shape>
+    </item>
+</layer-list>

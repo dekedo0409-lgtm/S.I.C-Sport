@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_black"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:gravity="center_vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+        <ImageView android:layout_width="120dp" android:layout_height="42dp" android:src="@drawable/sic_sport_logo" android:scaleType="fitCenter"/>
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+        <TextView android:id="@+id/txtGps" android:layout_width="wrap_content" android:layout_height="32dp" android:background="@drawable/status_pill" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="Mencari GPS…" android:textColor="@color/rr_green" android:textSize="9sp"/>
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:background="@drawable/card_black_rounded">
+        <com.ridereel.cycling.SafeMapPreviewView android:id="@+id/mapView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <TextView android:id="@+id/txtActivityTitle" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_gravity="top|start" android:layout_margin="12dp" android:background="@drawable/pill_orange" android:gravity="center" android:paddingStart="11dp" android:paddingEnd="11dp" android:text="BERSEPEDA" android:textColor="@color/rr_text" android:textStyle="bold" android:textSize="10sp"/>
+        <TextView android:id="@+id/btnRecenter" android:layout_width="44dp" android:layout_height="44dp" android:layout_gravity="top|end" android:layout_margin="12dp" android:background="@drawable/circle_dark" android:gravity="center" android:text="◎" android:textColor="@color/rr_text" android:textSize="18sp"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="12dp" android:orientation="vertical">
+            <TextView android:id="@+id/btnCompass" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/circle_dark" android:gravity="center" android:text="N" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <TextView android:id="@+id/compassArrow" android:layout_width="44dp" android:layout_height="28dp" android:gravity="center" android:text="▲" android:textColor="@color/rr_accent" android:textSize="16sp"/>
+            <TextView android:id="@+id/txtBearing" android:layout_width="44dp" android:layout_height="20dp" android:gravity="center" android:text="000°" android:textColor="@color/rr_text" android:textSize="9sp"/>
+            <TextView android:id="@+id/txtCompassMode" android:layout_width="44dp" android:layout_height="20dp" android:gravity="center" android:text="North" android:textColor="@color/rr_muted" android:textSize="8sp"/>
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="12dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="14dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical"><TextView android:id="@+id/txtSpeedLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kecepatan (km/j)" android:textColor="@color/rr_muted" android:textSize="9sp"/><TextView android:id="@+id/txtSpeed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="0.0" android:textColor="@color/rr_text" android:textSize="27sp" android:textStyle="bold"/></LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jarak" android:textColor="@color/rr_muted" android:textSize="9sp"/><TextView android:id="@+id/txtDistance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="0.00" android:textColor="@color/rr_text" android:textSize="27sp" android:textStyle="bold"/></LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Waktu" android:textColor="@color/rr_muted" android:textSize="9sp"/><TextView android:id="@+id/txtTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="00:00:00" android:textColor="@color/rr_text" android:textSize="22sp" android:textStyle="bold"/></LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <TextView android:id="@+id/txtHeartRate" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="♥ -- BPM" android:textColor="@color/rr_text" android:textSize="11sp"/>
+            <Space android:layout_width="6dp" android:layout_height="1dp"/>
+            <TextView android:id="@+id/txtCadence" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="⚡ -- RPM" android:textColor="@color/rr_text" android:textSize="11sp"/>
+            <Space android:layout_width="6dp" android:layout_height="1dp"/>
+            <TextView android:id="@+id/txtElevationLive" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/card_dark_soft" android:gravity="center" android:text="↗ +0 m" android:textColor="@color/rr_text" android:textSize="11sp"/>
+        </LinearLayout>
+        <TextView android:id="@+id/txtSensorState" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Sensor tidak terhubung" android:textColor="@color/rr_muted" android:textSize="9sp"/>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="112dp" android:gravity="center" android:orientation="horizontal" android:paddingStart="20dp" android:paddingEnd="20dp">
+        <LinearLayout android:layout_width="72dp" android:layout_height="90dp" android:gravity="center" android:orientation="vertical"><TextView android:id="@+id/btnAutoPauseMode" android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/circle_dark" android:gravity="center" android:text="AUTO" android:textColor="@color/rr_text" android:textSize="9sp" android:textStyle="bold"/><TextView android:id="@+id/txtAutoPauseLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Auto Jeda" android:textColor="@color/rr_muted" android:textSize="8sp"/></LinearLayout>
+        <Space android:layout_width="20dp" android:layout_height="1dp"/>
+        <LinearLayout android:layout_width="96dp" android:layout_height="100dp" android:gravity="center" android:orientation="vertical"><TextView android:id="@+id/btnPauseResume" android:layout_width="78dp" android:layout_height="78dp" android:background="@drawable/circle_orange" android:gravity="center" android:text="Ⅱ" android:textColor="@color/rr_text" android:textSize="28sp"/><TextView android:id="@+id/txtPauseLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="JEDA" android:textColor="@color/rr_text" android:textSize="9sp" android:textStyle="bold"/></LinearLayout>
+        <Space android:layout_width="20dp" android:layout_height="1dp"/>
+        <LinearLayout android:layout_width="72dp" android:layout_height="90dp" android:gravity="center" android:orientation="vertical"><TextView android:id="@+id/btnFinish" android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/circle_dark" android:gravity="center" android:text="■" android:textColor="@color/rr_text" android:textSize="18sp"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="SELESAI" android:textColor="@color/rr_muted" android:textSize="8sp"/></LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/txtStatus" android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center" android:text="MEREKAM" android:textColor="@color/rr_green" android:textSize="10sp" android:textStyle="bold"/>
+</LinearLayout>

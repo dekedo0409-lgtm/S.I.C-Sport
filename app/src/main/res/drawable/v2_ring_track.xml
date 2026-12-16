@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI v2: rel ring target mingguan besar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp" android:height="220dp"
+    android:viewportWidth="220" android:viewportHeight="220">
+    <path android:pathData="M110,16 a94,94 0 1,1 -0.1,0"
+        android:strokeColor="#2A2A2C" android:strokeWidth="18"
+        android:fillColor="#00000000"/>
+</vector>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/deviceHubScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_black" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/btnBack" android:layout_width="46dp" android:layout_height="46dp" android:gravity="center" android:text="‹" android:textSize="32sp" android:textColor="@color/rr_text" android:background="@drawable/card_dark_soft" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:text="Device Hub" android:textColor="@color/rr_text" android:textSize="27sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/card_ember">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:id="@+id/connectionDot" android:layout_width="30dp" android:layout_height="wrap_content" android:text="●" android:textColor="@color/rr_accent" android:textSize="18sp" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/connectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="No device connected" android:textColor="@color/rr_text" android:textSize="17sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/connectionSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Hub siap mencari sensor BLE" android:textColor="@color/rr_muted" android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal">
+                <TextView android:id="@+id/liveHr" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="-- BPM" android:textColor="@color/rr_text" android:textStyle="bold" android:textSize="17sp" />
+                <TextView android:id="@+id/liveCadence" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="-- RPM" android:textColor="@color/rr_text" android:textStyle="bold" android:textSize="17sp" />
+                <TextView android:id="@+id/liveSensorSpeed" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="-- KM/J" android:textColor="@color/rr_text" android:textStyle="bold" android:textSize="17sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/liveCalories" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:text="Energy: -- kcal" android:textColor="@color/rr_muted" android:textSize="12sp" />
+            <TextView android:id="@+id/sensorCapabilityHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="10dp" android:background="@drawable/card_dark_soft" android:text="Status sensor akan muncul di sini" android:textColor="@color/rr_muted" android:textSize="11sp" android:lineSpacingExtra="3dp" />
+        </LinearLayout>
+
+        <Button android:id="@+id/btnScan" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="12dp" android:backgroundTint="@color/rr_accent" android:text="+ CONNECT DEVICE" android:textColor="@color/rr_text" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:orientation="horizontal">
+            <Button android:id="@+id/btnReconnect" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="4dp" android:backgroundTint="@color/rr_panel_2" android:text="RECONNECT" android:textColor="@color/rr_text" />
+            <Button android:id="@+id/btnDisconnect" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginHorizontal="4dp" android:backgroundTint="@color/rr_panel_2" android:text="DISCONNECT" android:textColor="@color/rr_text" />
+            <Button android:id="@+id/btnForget" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="4dp" android:backgroundTint="@color/rr_panel_2" android:text="FORGET" android:textColor="@color/rr_muted" />
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Perangkat di sekitar" android:textColor="@color/rr_text" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/emptyDevices" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Tekan Connect Device untuk scan 12 detik." android:textColor="@color/rr_muted" android:textSize="13sp" />
+        <LinearLayout android:id="@+id/deviceList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Sensor Settings" android:textColor="@color/rr_text" android:textSize="16sp" android:textStyle="bold" />
+        <Button android:id="@+id/btnMaxHr" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp" android:backgroundTint="@color/rr_panel_2" android:text="Max HR 190 BPM" android:textColor="@color/rr_text" />
+        <TextView android:id="@+id/zoneLegend" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Z1 95-113   Z2 114-132   Z3 133-151   Z4 152-170   Z5 171-190" android:textColor="@color/rr_muted" android:textSize="11sp" />
+        <Button android:id="@+id/btnWheelSize" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="10dp" android:backgroundTint="@color/rr_panel_2" android:text="Lingkar roda 2105 mm" android:textColor="@color/rr_text" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:layout_marginBottom="22dp" android:text="Catatan: banyak smartwatch konsumen tidak menyiarkan heart-rate sebagai BLE Heart Rate Profile. HR strap dan perangkat dengan mode Broadcast HR biasanya paling mudah terhubung. Wear OS/vendor-specific bisa ditambah lewat adapter khusus nanti." android:textColor="@color/rr_muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+    </LinearLayout>
+</ScrollView>

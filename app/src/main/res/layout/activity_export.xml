@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_black"
+    android:fillViewport="true" android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="22dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="54dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/btnBackExport" android:layout_width="44dp" android:layout_height="44dp" android:gravity="center" android:text="‹" android:textColor="@color/rr_text" android:textSize="30sp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Export Video" android:textColor="@color/rr_text" android:textSize="22sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Flyover mengikuti rute • stiker PNG ala Strava." android:textColor="@color/rr_muted" android:textSize="10sp"/>
+            </LinearLayout>
+            <ImageView android:layout_width="92dp" android:layout_height="36dp" android:src="@drawable/sic_sport_logo" android:scaleType="fitCenter"/>
+        </LinearLayout>
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="310dp" android:layout_marginTop="6dp" android:background="@drawable/card_black_rounded">
+            <com.ridereel.cycling.StableReplayPreviewView
+                android:id="@+id/exportReplayPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="8dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="top" android:gravity="center_horizontal" android:orientation="vertical" android:paddingStart="14dp" android:paddingTop="10dp" android:paddingEnd="14dp" android:paddingBottom="12dp">
+                <ImageView android:id="@+id/exportPreviewLogo" android:layout_width="118dp" android:layout_height="30dp" android:src="@drawable/sic_sport_logo" android:scaleType="fitCenter" android:contentDescription="S.I.C"/>
+                <TextView android:id="@+id/exportTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:text="Bersepeda Sore" android:textColor="@color/rr_text" android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/exportStats" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:gravity="center" android:text="34,6 km • 16,8 km/j • 303 m" android:textColor="#D7D7D9" android:textSize="10sp"/>
+            </LinearLayout>
+            <ImageButton android:id="@+id/btnPreviewReplay" android:layout_width="64dp" android:layout_height="64dp" android:layout_gravity="center" android:background="@drawable/circle_dark" android:src="@android:drawable/ic_media_play" android:tint="@color/rr_text" android:contentDescription="Play preview"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_margin="14dp" android:background="#70000000" android:paddingStart="7dp" android:paddingTop="3dp" android:paddingEnd="7dp" android:paddingBottom="3dp" android:text="Ketuk preview → fullscreen" android:textColor="#E8FFFFFF" android:textSize="9sp"/>
+            <TextView android:id="@+id/previewSpeed" android:layout_width="48dp" android:layout_height="38dp" android:layout_gravity="bottom|end" android:layout_margin="14dp" android:background="@drawable/circle_dark" android:gravity="center" android:text="30d" android:textColor="@color/rr_text" android:textStyle="bold"/>
+        </FrameLayout>
+
+        <Button android:id="@+id/btnFullPreview" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:backgroundTint="#1D1D20" android:text="LIHAT PREVIEW FULLSCREEN" android:textColor="@color/rr_text" android:textStyle="bold"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="FORMAT VIDEO" android:textColor="@color/rr_text" android:textSize="13sp" android:textStyle="bold"/>
+        <RadioGroup android:id="@+id/formatGroup" android:layout_width="match_parent" android:layout_height="84dp" android:layout_marginTop="8dp" android:orientation="horizontal">
+            <RadioButton android:id="@+id/format9x16" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/option_card_selector" android:button="@null" android:checked="true" android:gravity="center" android:text="▯   9:16\nVertical • Reels / Story" android:textAlignment="center" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <Space android:layout_width="8dp" android:layout_height="1dp"/>
+            <RadioButton android:id="@+id/format16x9" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/option_card_selector" android:button="@null" android:gravity="center" android:text="▭   16:9\nHorizontal • YouTube" android:textAlignment="center" android:textColor="@color/rr_text" android:textStyle="bold"/>
+        </RadioGroup>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="DURASI VIDEO" android:textColor="@color/rr_text" android:textSize="13sp" android:textStyle="bold"/>
+        <RadioGroup android:id="@+id/durationGroup" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:orientation="horizontal">
+            <RadioButton android:id="@+id/dur15" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/option_card_selector" android:button="@null" android:gravity="center" android:tag="15" android:text="15 detik" android:textColor="@color/rr_text" android:textStyle="bold"/><Space android:layout_width="6dp" android:layout_height="1dp"/>
+            <RadioButton android:id="@+id/dur30" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/option_card_selector" android:button="@null" android:checked="true" android:gravity="center" android:tag="30" android:text="30 detik" android:textColor="@color/rr_text" android:textStyle="bold"/><Space android:layout_width="6dp" android:layout_height="1dp"/>
+            <RadioButton android:id="@+id/dur60" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/option_card_selector" android:button="@null" android:gravity="center" android:tag="60" android:text="60 detik" android:textColor="@color/rr_text" android:textStyle="bold"/>
+        </RadioGroup>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="GAYA PETA" android:textColor="@color/rr_text" android:textSize="13sp" android:textStyle="bold"/>
+        <RadioGroup android:id="@+id/mapStyleGroup" android:layout_width="match_parent" android:layout_height="112dp" android:layout_marginTop="8dp" android:orientation="horizontal">
+            <RadioButton android:id="@+id/style2d" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/option_card_selector" android:button="@null" android:drawableTop="@drawable/map_style_2d" android:gravity="center" android:padding="5dp" android:text="Peta 2D" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <Space android:layout_width="7dp" android:layout_height="1dp"/>
+            <RadioButton android:id="@+id/styleCinematic" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/option_card_selector" android:button="@null" android:drawableTop="@drawable/map_style_cinematic" android:gravity="center" android:padding="5dp" android:text="Cinematic" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <Space android:layout_width="7dp" android:layout_height="1dp"/>
+            <RadioButton android:id="@+id/style3d" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/option_card_selector" android:button="@null" android:drawableTop="@drawable/map_style_3d" android:checked="true" android:gravity="center" android:padding="5dp" android:text="Flyover 3D" android:textColor="@color/rr_text" android:textStyle="bold"/>
+        </RadioGroup>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="OVERLAY VIDEO" android:textColor="@color/rr_text" android:textSize="13sp" android:textStyle="bold"/>
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="6dp" android:scrollbars="none">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:orientation="horizontal">
+                <Switch android:id="@+id/toggleStats" android:layout_width="118dp" android:layout_height="match_parent" android:checked="true" android:text="Stat" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+                <Switch android:id="@+id/toggleRoute" android:layout_width="118dp" android:layout_height="match_parent" android:checked="true" android:text="Rute" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+                <Switch android:id="@+id/toggleSpeed" android:layout_width="118dp" android:layout_height="match_parent" android:checked="true" android:text="Speed" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+                <Switch android:id="@+id/toggleElevation" android:layout_width="118dp" android:layout_height="match_parent" android:checked="true" android:text="Elevasi" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+                <Switch android:id="@+id/toggleLogo" android:layout_width="118dp" android:layout_height="match_parent" android:checked="true" android:text="Logo" android:textColor="@color/rr_text" android:thumbTint="@color/rr_accent"/>
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <Button android:id="@+id/btnExportMp4" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="12dp" android:backgroundTint="@color/rr_accent" android:text="Export Video" android:textColor="@color/rr_black" android:textStyle="bold"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="STIKER PNG" android:textColor="@color/rr_text" android:textSize="15sp" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Transparan untuk Story, di atas foto, atau kartu peta • 1080×1920." android:textColor="@color/rr_muted" android:textSize="10sp"/>
+            <ImageView android:id="@+id/sharePhotoPreview" android:layout_width="match_parent" android:layout_height="120dp" android:layout_marginTop="8dp" android:scaleType="centerCrop" android:visibility="gone"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="VARIAN STIKER — GESER &amp; KETUK" android:textColor="@color/rr_text" android:textSize="11sp" android:textStyle="bold"/>
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:scrollbars="none">
+                <LinearLayout android:id="@+id/stickerLayoutRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal"/>
+            </HorizontalScrollView>
+            <Button android:id="@+id/btnAddSharePhoto" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp" android:backgroundTint="#232327" android:text="PILIH FOTO (MODE FOTO)" android:textColor="@color/rr_text"/>
+            <Button android:id="@+id/btnOpenPngEditor" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="8dp" android:backgroundTint="@color/rr_accent" android:text="EDITOR STIKER (GESER ELEMEN)" android:textColor="@color/rr_black" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="8dp" android:orientation="horizontal">
+                <Button android:id="@+id/btnPngNoMap" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:backgroundTint="#222226" android:text="PNG Peta" android:textColor="@color/rr_text"/>
+                <Space android:layout_width="8dp" android:layout_height="1dp"/>
+                <Button android:id="@+id/btnPngRoute" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:backgroundTint="#222226" android:text="Stiker Transparan" android:textColor="@color/rr_text"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:id="@+id/exportStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:text="Siap" android:textColor="@color/rr_muted" android:textSize="10sp"/>
+        <ProgressBar android:id="@+id/exportProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="6dp" android:max="100" android:progressTint="@color/rr_accent" android:visibility="gone"/>
+        <Button android:id="@+id/btnCancelExport" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:backgroundTint="#522222" android:text="Batalkan Export" android:textColor="@color/rr_text" android:visibility="gone"/>
+    </LinearLayout>
+</ScrollView>

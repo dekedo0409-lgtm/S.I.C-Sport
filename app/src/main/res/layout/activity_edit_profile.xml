@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- S.I.C SPORT UI v2 Edit Profil: hitam #111111, kartu #1b1b1e radius 24,
+     aksen oranye #FC4C02. Foto/nama/bio/gear/target mingguan. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/editProfileScroll"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/rr_black" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp" android:paddingBottom="32dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/btnBack" android:layout_width="42dp" android:layout_height="42dp"
+                android:background="@drawable/circle_dark" android:clickable="true" android:focusable="true"
+                android:gravity="center" android:text="‹" android:textColor="@color/rr_text"
+                android:textSize="24sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="14dp" android:text="Edit Profil"
+                android:textColor="@color/rr_text" android:textSize="20sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <FrameLayout android:id="@+id/avatarContainer" android:layout_width="110dp" android:layout_height="110dp"
+            android:layout_gravity="center_horizontal" android:layout_marginTop="18dp"
+            android:background="@drawable/avatar_ring" android:clickable="true" android:focusable="true"
+            android:contentDescription="Foto profil">
+            <ImageView android:id="@+id/imgAvatar" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:layout_margin="3dp"
+                android:scaleType="centerCrop" android:visibility="gone"
+                android:contentDescription="Foto profil"/>
+            <TextView android:id="@+id/txtAvatarInitial" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:gravity="center" android:text="E"
+                android:textColor="@color/rr_text" android:textSize="44sp" android:textStyle="bold"/>
+        </FrameLayout>
+
+        <TextView android:id="@+id/btnChangePhoto" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp" android:background="@drawable/pill_orange"
+            android:clickable="true" android:focusable="true" android:paddingStart="18dp"
+            android:paddingTop="8dp" android:paddingEnd="18dp" android:paddingBottom="8dp"
+            android:text="Ganti Foto" android:textColor="@color/rr_accent" android:textStyle="bold"/>
+
+        <TextView android:id="@+id/btnRemovePhoto" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp" android:clickable="true" android:focusable="true"
+            android:padding="6dp" android:text="Hapus Foto" android:textColor="@color/rr_muted"
+            android:textSize="12sp" android:visibility="gone"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:background="@drawable/card_black_rounded"
+            android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Nama" android:textColor="@color/rr_muted" android:textSize="11sp"
+                android:textStyle="bold"/>
+            <EditText android:id="@+id/inputName" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:background="@drawable/input_dark_rounded" android:hint="Nama kamu"
+                android:inputType="textPersonName|textCapWords" android:maxLines="1"
+                android:paddingStart="14dp" android:paddingTop="12dp" android:paddingEnd="14dp"
+                android:paddingBottom="12dp" android:textColor="@color/rr_text"
+                android:textColorHint="@color/rr_muted" android:textSize="15sp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="Bio / Kota"
+                android:textColor="@color/rr_muted" android:textSize="11sp" android:textStyle="bold"/>
+            <EditText android:id="@+id/inputBio" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:background="@drawable/input_dark_rounded"
+                android:hint="Contoh: Cyclist • Denpasar, Bali"
+                android:inputType="textCapSentences" android:maxLines="1"
+                android:paddingStart="14dp" android:paddingTop="12dp" android:paddingEnd="14dp"
+                android:paddingBottom="12dp" android:textColor="@color/rr_text"
+                android:textColorHint="@color/rr_muted" android:textSize="15sp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="Nama Sepeda (Gear)"
+                android:textColor="@color/rr_muted" android:textSize="11sp" android:textStyle="bold"/>
+            <EditText android:id="@+id/inputGear" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:background="@drawable/input_dark_rounded" android:hint="Nama sepeda"
+                android:inputType="textCapWords" android:maxLines="1"
+                android:paddingStart="14dp" android:paddingTop="12dp" android:paddingEnd="14dp"
+                android:paddingBottom="12dp" android:textColor="@color/rr_text"
+                android:textColorHint="@color/rr_muted" android:textSize="15sp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="Target Mingguan (km)"
+                android:textColor="@color/rr_muted" android:textSize="11sp" android:textStyle="bold"/>
+            <EditText android:id="@+id/inputWeeklyTarget" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:background="@drawable/input_dark_rounded" android:hint="100"
+                android:inputType="numberDecimal" android:maxLines="1"
+                android:paddingStart="14dp" android:paddingTop="12dp" android:paddingEnd="14dp"
+                android:paddingBottom="12dp" android:textColor="@color/rr_text"
+                android:textColorHint="@color/rr_muted" android:textSize="15sp"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/btnSaveProfile" android:layout_width="match_parent"
+            android:layout_height="54dp" android:layout_marginTop="20dp"
+            android:background="@drawable/btn_orange_round" android:clickable="true"
+            android:focusable="true" android:gravity="center" android:text="Simpan"
+            android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+
+        <TextView android:id="@+id/btnCancelEdit" android:layout_width="match_parent"
+            android:layout_height="48dp" android:layout_marginTop="6dp" android:clickable="true"
+            android:focusable="true" android:gravity="center" android:text="Batal"
+            android:textColor="@color/rr_muted" android:textSize="14sp"/>
+    </LinearLayout>
+</ScrollView>

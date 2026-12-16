@@ -1,0 +1,4 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:drawable="@drawable/option_card_checked" />
+    <item android:drawable="@drawable/option_card_normal" />
+</selector>

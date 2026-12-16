@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Export legacy API 26-28: Pictures/SIC_CYCLING dan Movies/SIC_CYCLING -->
+    <external-path name="sic_pictures" path="Pictures/SIC_CYCLING/" />
+    <external-path name="sic_movies" path="Movies/SIC_CYCLING/" />
+</paths>

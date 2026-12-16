@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_black"
+    android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp" android:gravity="center" android:text="‹" android:textColor="@color/rr_text" android:textSize="30sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Target Mingguan" android:textColor="@color/rr_text" android:textSize="22sp" android:textStyle="bold"/>
+            <ImageView android:layout_width="96dp" android:layout_height="36dp" android:src="@drawable/sic_sport_logo" android:scaleType="fitCenter"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bangun konsistensi, bukan sekadar angka." android:textColor="@color/rr_muted" android:textSize="11sp"/>
+        <LinearLayout android:id="@+id/cardCalendar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="14dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Kalender Olahraga" android:textColor="@color/rr_text" android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/txtActiveDaysPill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/pill_orange" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:text="★ 0 hari aktif" android:textColor="@color/rr_accent" android:textSize="11sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <TextView android:id="@+id/txtCalendarMonth" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/rr_muted" android:textSize="11sp"/>
+            <LinearLayout android:id="@+id/calendarHeader" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Sen" android:textColor="@color/rr_muted" android:textSize="10sp" android:textStyle="bold"/><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Sel" android:textColor="@color/rr_muted" android:textSize="10sp" android:textStyle="bold"/><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Rab" android:textColor="@color/rr_muted" android:textSize="10sp" android:textStyle="bold"/><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Kam" android:textColor="@color/rr_muted" android:textSize="10sp" android:textStyle="bold"/><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Jum" android:textColor="@color/rr_muted" android:textSize="10sp" android:textStyle="bold"/><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Sab" android:textColor="@color/rr_muted" android:textSize="10sp" android:textStyle="bold"/><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Mgu" android:textColor="@color/rr_muted" android:textSize="10sp" android:textStyle="bold"/></LinearLayout>
+            <LinearLayout android:id="@+id/calendarGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="vertical"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:id="@+id/txtStreak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔥 Streak 0 hari" android:textColor="@color/rr_accent" android:textSize="14sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/txtStreakHint" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:textColor="@color/rr_muted" android:textSize="10sp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jarak" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <TextView android:id="@+id/txtDistanceProgress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0 / 200 km" android:textColor="@color/rr_accent" android:textSize="18sp" android:textStyle="bold"/>
+            <ProgressBar android:id="@+id/progressDistance" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="8dp" android:max="100" android:progressTint="@color/rr_accent"/>
+            <EditText android:id="@+id/inputDistance" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/card_dark_soft" android:hint="Target km" android:inputType="numberDecimal" android:paddingStart="12dp" android:textColor="@color/rr_text" android:textColorHint="@color/rr_muted"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Waktu" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <TextView android:id="@+id/txtMinutesProgress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0 / 600 menit" android:textColor="@color/rr_accent" android:textSize="18sp" android:textStyle="bold"/>
+            <ProgressBar android:id="@+id/progressMinutes" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="8dp" android:max="100" android:progressTint="@color/rr_accent"/>
+            <EditText android:id="@+id/inputMinutes" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/card_dark_soft" android:hint="Target menit" android:inputType="number" android:paddingStart="12dp" android:textColor="@color/rr_text" android:textColorHint="@color/rr_muted"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Elevasi" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <TextView android:id="@+id/txtElevationProgress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0 / 2000 m" android:textColor="@color/rr_accent" android:textSize="18sp" android:textStyle="bold"/>
+            <ProgressBar android:id="@+id/progressElevation" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="8dp" android:max="100" android:progressTint="@color/rr_accent"/>
+            <EditText android:id="@+id/inputElevation" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/card_dark_soft" android:hint="Target meter" android:inputType="number" android:paddingStart="12dp" android:textColor="@color/rr_text" android:textColorHint="@color/rr_muted"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jumlah Aktivitas" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <TextView android:id="@+id/txtActivityProgress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0 / 5 aktivitas" android:textColor="@color/rr_accent" android:textSize="18sp" android:textStyle="bold"/>
+            <ProgressBar android:id="@+id/progressActivities" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="8dp" android:max="100" android:progressTint="@color/rr_accent"/>
+            <EditText android:id="@+id/inputActivities" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/card_dark_soft" android:hint="Target aktivitas" android:inputType="number" android:paddingStart="12dp" android:textColor="@color/rr_text" android:textColorHint="@color/rr_muted"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnSaveTargets" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="14dp" android:backgroundTint="@color/rr_accent" android:text="Simpan Target" android:textColor="@color/rr_black" android:textStyle="bold"/>
+    </LinearLayout>
+</ScrollView>

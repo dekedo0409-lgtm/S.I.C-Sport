@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Token desain UI v2 (approved, dari sample Edo): hitam tunggal #111111,
+         kartu #1b1b1e radius 24, aksen oranye #FC4C02, teks sekunder #9a9aa0 -->
+    <color name="rr_black">#111111</color>
+    <color name="rr_card">#1B1B1E</color>
+    <color name="rr_panel">#1B1B1E</color>
+    <color name="rr_panel_2">#232327</color>
+    <color name="rr_panel_3">#2A2A2C</color>
+    <color name="rr_text">#FFFFFF</color>
+    <color name="rr_muted">#9A9AA0</color>
+    <color name="rr_accent">#FC4C02</color>
+    <color name="rr_accent_soft">#FF8E5F</color>
+    <color name="rr_yellow">#FFC02E</color>
+    <color name="rr_green">#7AD66D</color>
+    <color name="rr_blue">#4EA8FF</color>
+    <color name="rr_border">#2A2A2C</color>
+</resources>

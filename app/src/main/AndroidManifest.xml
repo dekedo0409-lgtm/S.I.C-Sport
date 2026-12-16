@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.RideReel">
+        <activity android:name=".ExportResultActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".EditProfileActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ShareCardEditorActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".RoutineActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".WeeklyTargetActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".DeviceHubActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".RoutePlannerActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ExportActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".ReplayPreviewActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".HistoryActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".SummaryActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".TrackingActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".RecordActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".MainActivity" android:screenOrientation="portrait" android:exported="false" />
+        <activity android:name=".SplashActivity" android:screenOrientation="portrait" android:exported="true" android:theme="@style/Theme.RideReel.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".TrackingService" android:exported="false" android:foregroundServiceType="location" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

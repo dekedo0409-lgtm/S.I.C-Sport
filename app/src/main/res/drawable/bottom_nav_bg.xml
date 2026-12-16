@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI v2: nav bawah minimal melayang, radius 26, kartu #1b1b1e -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#1B1B1E"/>
+    <corners android:radius="26dp"/>
+    <stroke android:width="1dp" android:color="#2A2A2C"/>
+</shape>

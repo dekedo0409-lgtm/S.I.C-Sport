@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settingsScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_black" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/btnBack" android:layout_width="46dp" android:layout_height="46dp" android:gravity="center" android:text="‹" android:textSize="32sp" android:textColor="@color/rr_text" android:background="@drawable/card_dark_soft" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:text="Settings" android:textColor="@color/rr_text" android:textSize="27sp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="Devices" android:textColor="@color/rr_text" android:textSize="15sp" android:textStyle="bold" />
+        <LinearLayout android:id="@+id/cardDevices" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:orientation="vertical" android:padding="18dp" android:background="@drawable/card_ember" android:clickable="true" android:focusable="true">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Smartwatch &amp; Sensors" android:textColor="@color/rr_text" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:id="@+id/deviceStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="🔴 No device connected" android:textColor="@color/rr_muted" android:textSize="13sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="+ Connect Device  ›" android:textColor="@color/rr_accent" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="BLE standar: Heart Rate, Cycling Speed/Cadence, Battery. Smartwatch yang tidak menyiarkan profil BLE standar mungkin perlu adapter khusus." android:textColor="@color/rr_muted" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+    </LinearLayout>
+</ScrollView>

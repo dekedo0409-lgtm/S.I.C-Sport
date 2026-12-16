@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rr_black"
+    android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/btnResultBack" android:layout_width="44dp" android:layout_height="44dp" android:gravity="center" android:text="‹" android:textColor="@color/rr_text" android:textSize="30sp"/>
+            <TextView android:id="@+id/resultTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Export Berhasil!" android:textColor="@color/rr_text" android:textSize="21sp" android:textStyle="bold"/>
+            <TextView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/circle_dark" android:gravity="center" android:text="✓" android:textColor="@color/rr_green" android:textSize="20sp"/>
+        </LinearLayout>
+        <TextView android:id="@+id/resultSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="44dp" android:text="File siap dibagikan." android:textColor="@color/rr_muted" android:textSize="10sp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/card_black_rounded" android:orientation="vertical" android:padding="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="36dp" android:gravity="center_vertical">
+                <TextView android:id="@+id/resultType" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Video (MP4)" android:textColor="@color/rr_accent" android:textStyle="bold"/>
+                <ImageView android:layout_width="100dp" android:layout_height="32dp" android:src="@drawable/sic_sport_logo" android:scaleType="fitCenter"/>
+            </LinearLayout>
+            <com.ridereel.cycling.RouteThumbnailView android:id="@+id/resultRoute" android:layout_width="match_parent" android:layout_height="260dp" android:layout_marginTop="8dp" android:background="#171719"/>
+            <TextView android:id="@+id/resultStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:text="34.60 km • 2j 3m • 303 m" android:textColor="@color/rr_text" android:textSize="18sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="14dp" android:orientation="horizontal">
+            <Button android:id="@+id/btnResultHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:backgroundTint="#242428" android:text="Beranda" android:textColor="@color/rr_text" android:textStyle="bold"/>
+            <Space android:layout_width="8dp" android:layout_height="1dp"/>
+            <Button android:id="@+id/btnResultShare" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:backgroundTint="@color/rr_accent" android:text="Bagikan" android:textColor="@color/rr_black" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center" android:text="SHARE  •  INSPIRE  •  CONNECT" android:textColor="@color/rr_muted" android:textSize="10sp" android:letterSpacing="0.08"/>
+        <ImageView android:layout_width="180dp" android:layout_height="72dp" android:layout_gravity="center_horizontal" android:layout_marginTop="8dp" android:src="@drawable/sic_sport_logo" android:scaleType="fitCenter"/>
+    </LinearLayout>
+</ScrollView>
